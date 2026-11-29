@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1] - 2026-11-29
+
+- Add the package adoption skill and update the integration guidance.
+
 ## Unreleased
 
 - Bound checkout and trial eligibility waits. An interrupted checkout stays pending and blocks a new checkout on that provider. Restore purchases after restarting.
