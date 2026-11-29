@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add the MIT license for MWM-owned code and documentation.
+
 - Align Kotlin standard library dependencies through a single BOM on Android.
 
 ## [0.1.1] - 2026-11-29
