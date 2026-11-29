@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Align Kotlin standard library dependencies through a single BOM on Android.
+
 ## [0.1.1] - 2026-11-29
 
 - Bound checkout and subscription trial checks. Require inventory reconciliation after an ambiguous checkout.

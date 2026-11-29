@@ -44,7 +44,7 @@ namespace Mwm.Purchases.Bazaar
             Directory.CreateDirectory(libs);
             File.WriteAllBytes(Path.Combine(libs, "mwm-poolakey.aar"), bridge.bytes);
             AppendOnce(Path.Combine(path, "build.gradle"),
-                "dependencies { implementation(name: 'mwm-poolakey', ext: 'aar'); implementation 'com.github.cafebazaar.Poolakey:poolakey:2.0.0'; implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10' }");
+                "dependencies { implementation(name: 'mwm-poolakey', ext: 'aar'); implementation 'com.github.cafebazaar.Poolakey:poolakey:2.0.0'; implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.10'); implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7' }");
             AppendOnce(Path.Combine(path, "..", "settings.gradle"),
                 "dependencyResolutionManagement { repositories { maven { url 'https://jitpack.io' } } }");
             AppendOnce(Path.Combine(path, "proguard-unity.txt"),
