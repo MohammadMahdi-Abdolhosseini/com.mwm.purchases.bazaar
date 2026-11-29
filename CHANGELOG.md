@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.2]
 
 - Add the MIT license for MWM-owned code and documentation.
 
