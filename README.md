@@ -17,3 +17,5 @@ The package integrates the Poolakey Unity bridge and resolves Poolakey Android 2
 ## SDK source
 
 The bridge is the pinned integration from the Porrang workspace snapshot. Poolakey Android is resolved from its upstream Maven coordinate. Review the applicable SDK distribution terms when distributing the package.
+
+The Android Gradle setup adds the Aliyun Google Maven mirror alongside Google's repository. It preserves existing project repository settings.
