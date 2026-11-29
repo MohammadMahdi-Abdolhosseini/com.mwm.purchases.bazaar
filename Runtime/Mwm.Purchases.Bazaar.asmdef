@@ -1,0 +1,4 @@
+{
+  "name": "Mwm.Purchases.Bazaar",
+  "references": ["Mwm.Purchases"]
+}

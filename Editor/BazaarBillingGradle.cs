@@ -1,0 +1,45 @@
+#if UNITY_ANDROID
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Android;
+using UnityEngine;
+
+namespace Mwm.Purchases.Bazaar
+{
+    internal sealed class BazaarBillingGradle : IPostGenerateGradleAndroidProject
+    {
+        public int callbackOrder => 110;
+
+        public void OnPostGenerateGradleAndroidProject(string path)
+        {
+            string store = Environment.GetEnvironmentVariable("MWM_ANDROID_STORE");
+            var defines = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Android);
+            bool bazaar = store == null ? !defines.Split(';').Contains("STORE_MYKET") : store == "bazaar";
+            if (!bazaar)
+                return;
+
+            var bridge = AssetDatabase.LoadAssetAtPath<TextAsset>(
+                "Packages/com.mwm.purchases.bazaar/Editor/poolakey-release.bytes");
+            if (bridge == null)
+                throw new UnityEditor.Build.BuildFailedException("The Bazaar Unity billing bridge is missing.");
+            string libs = Path.Combine(path, "libs");
+            Directory.CreateDirectory(libs);
+            File.WriteAllBytes(Path.Combine(libs, "mwm-poolakey.aar"), bridge.bytes);
+            AppendOnce(Path.Combine(path, "build.gradle"),
+                "dependencies { implementation(name: 'mwm-poolakey', ext: 'aar'); implementation 'com.github.cafebazaar.Poolakey:poolakey:2.0.0'; implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10' }");
+            AppendOnce(Path.Combine(path, "..", "settings.gradle"),
+                "dependencyResolutionManagement { repositories { maven { url 'https://jitpack.io' } } }");
+            AppendOnce(Path.Combine(path, "proguard-unity.txt"),
+                "-keep class com.farsitel.bazaar.PoolakeyBridge** { *; }");
+        }
+
+        private static void AppendOnce(string path, string text)
+        {
+            if (!File.Exists(path) || !File.ReadAllText(path).Contains(text))
+                File.AppendAllText(path, "\n" + text + "\n");
+        }
+    }
+}
+#endif
