@@ -1,5 +1,9 @@
 # MWM Bazaar Billing
 
+Install the MWM Poolakey Unity Bridge first using **Install package from git URL** in Unity Package Manager.
+
+`https://github.com/MohammadMahdi-Abdolhosseini/PoolakeyUnitySdk.git?path=/Packages/com.mwm.poolakey.unity#mwm-upm-v0.1.0`
+
 Install alongside MWM Purchases. Instantiate `new BazaarPaymentProvider(billingPublicKey)` from `Mwm.Purchases.Bazaar`, connect on Unity's main thread, then pass the provider to `PurchaseService`. Use the billing RSA public key from the Bazaar developer portal. Product definitions and fulfillment stay in your game.
 
 ```csharp
@@ -16,6 +20,6 @@ The package integrates the Poolakey Unity bridge and resolves Poolakey Android 2
 
 ## SDK source
 
-The package includes the Poolakey Unity bridge. Poolakey Android is resolved from its upstream Maven coordinate. Review the applicable SDK distribution terms when distributing the package.
+The Poolakey Unity bridge is installed from the MWM fork. Poolakey Android is resolved from its upstream Maven coordinate. Review the applicable SDK distribution terms when distributing the package.
 
 The Android Gradle setup adds the Aliyun Google Maven mirror alongside Google's repository. It preserves existing project repository settings.

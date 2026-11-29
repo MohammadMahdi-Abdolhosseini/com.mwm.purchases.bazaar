@@ -1,4 +1,4 @@
 {
   "name": "Mwm.Purchases.Bazaar",
-  "references": ["Mwm.Purchases"]
+  "references": ["Mwm.Purchases", "Mwm.Poolakey.Unity"]
 }

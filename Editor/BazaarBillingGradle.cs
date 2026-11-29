@@ -36,13 +36,14 @@ namespace Mwm.Purchases.Bazaar
             if (!bazaar)
                 return;
 
-            var bridge = AssetDatabase.LoadAssetAtPath<TextAsset>(
-                "Packages/com.mwm.purchases.bazaar/Editor/poolakey-release.bytes");
-            if (bridge == null)
-                throw new UnityEditor.Build.BuildFailedException("The Bazaar Unity billing bridge is missing.");
+            var sdk = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages()
+                .FirstOrDefault(package => package.name == "com.mwm.poolakey.unity");
+            string bridgePath = sdk == null ? null : Path.Combine(sdk.resolvedPath, "Native~", "poolakey-release.aar");
+            if (!File.Exists(bridgePath))
+                throw new UnityEditor.Build.BuildFailedException("Install the MWM Poolakey Unity Bridge Git package before building.");
             string libs = Path.Combine(path, "libs");
             Directory.CreateDirectory(libs);
-            File.WriteAllBytes(Path.Combine(libs, "mwm-poolakey.aar"), bridge.bytes);
+            File.Copy(bridgePath, Path.Combine(libs, "mwm-poolakey.aar"), overwrite: true);
             AppendOnce(Path.Combine(path, "build.gradle"),
                 "dependencies { implementation(name: 'mwm-poolakey', ext: 'aar'); implementation 'com.github.cafebazaar.Poolakey:poolakey:2.0.0'; implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.10'); implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7' }");
             AppendOnce(Path.Combine(path, "..", "settings.gradle"),

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.3]
+
+- Use the pinned Poolakey Unity bridge from the MWM fork.
+
 ## [0.1.2]
 
 - Add the MIT license for MWM-owned code and documentation.

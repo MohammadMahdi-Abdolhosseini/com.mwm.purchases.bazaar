@@ -1,4 +1,4 @@
-This license applies to MWM-owned code and documentation. It excludes the third-party Poolakey Unity bridge under Runtime/Poolakey. The bridge is from the Cafe Bazaar Poolakey Unity SDK: https://github.com/cafebazaar/PoolakeyUnitySdk.
+This license applies to MWM-owned code and documentation. The separately installed Poolakey Unity bridge is governed by its upstream terms. The bridge is from the Cafe Bazaar Poolakey Unity SDK: https://github.com/cafebazaar/PoolakeyUnitySdk.
 
 MIT License
 
