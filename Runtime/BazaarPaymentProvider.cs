@@ -87,7 +87,8 @@ namespace Mwm.Purchases.Bazaar
             kind == ProductKind.Subscription ? SKUDetails.Type.subscription : SKUDetails.Type.inApp;
 
         private static StoreTransaction Map(PurchaseInfo item) => new(item.productId, item.purchaseToken, item.orderId,
-            item.purchaseState == PurchaseInfo.State.Purchased ? StorePurchaseStatus.Purchased : StorePurchaseStatus.Failed,
-            item.originalJson);
+            item.purchaseState == PurchaseInfo.State.Purchased && item.packageName == Application.identifier
+                ? StorePurchaseStatus.Purchased : StorePurchaseStatus.Failed,
+            item.originalJson, item.dataSignature);
     }
 }

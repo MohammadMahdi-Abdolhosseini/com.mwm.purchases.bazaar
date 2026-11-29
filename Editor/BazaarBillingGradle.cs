@@ -33,6 +33,8 @@ namespace Mwm.Purchases.Bazaar
                 "dependencyResolutionManagement { repositories { maven { url 'https://jitpack.io' } } }");
             AppendOnce(Path.Combine(path, "proguard-unity.txt"),
                 "-keep class com.farsitel.bazaar.PoolakeyBridge** { *; }");
+            AppendOnce(Path.Combine(path, "proguard-unity.txt"),
+                "-keep class ir.cafebazaar.poolakey.entity.** { *; }");
         }
 
         private static void AppendOnce(string path, string text)
