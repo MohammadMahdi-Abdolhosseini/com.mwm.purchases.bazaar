@@ -22,6 +22,10 @@ namespace Mwm.Purchases.Bazaar
             this.publicKey = publicKey.Trim();
         }
 
+        private static readonly TimeSpan CheckoutTimeout = TimeSpan.FromMinutes(3);
+        private Task<Result<PurchaseInfo>> checkout;
+        private bool checkoutInterrupted;
+
         public string StoreId => "bazaar";
         public bool SupportsDynamicPricing => true;
 
@@ -61,8 +65,20 @@ namespace Mwm.Purchases.Bazaar
             CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var result = await Connected().Purchase(sku, ToSkuType(kind), payload: payload ?? "", dynamicPriceToken: offerToken);
-            cancellationToken.ThrowIfCancellationRequested();
+            if (checkoutInterrupted || (checkout != null && !checkout.IsCompleted))
+                return new StoreTransaction(sku, null, null, StorePurchaseStatus.Pending);
+
+            checkout = Connected().Purchase(sku, ToSkuType(kind), payload: payload ?? "", dynamicPriceToken: offerToken);
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            if (await Task.WhenAny(checkout, Task.Delay(CheckoutTimeout, timeout.Token)) != checkout)
+            {
+                checkoutInterrupted = true;
+                cancellationToken.ThrowIfCancellationRequested();
+                return new StoreTransaction(sku, null, null, StorePurchaseStatus.Pending);
+            }
+
+            timeout.Cancel();
+            var result = await checkout;
             if (result.status == Status.Success && result.data != null)
                 return Map(result.data);
             return new StoreTransaction(sku, null, null,

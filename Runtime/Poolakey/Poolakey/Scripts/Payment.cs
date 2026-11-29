@@ -73,7 +73,7 @@ namespace Bazaar.Poolakey
                     {
                         var trialCallback = new TrialSubscriptionCallbackProxy(trialSubscription);
                         bridge.Call("checkTrialSubscriptionState", trialCallback);
-                        var trialResult = await trialCallback.taskCompletionSource.Task;
+                        var trialResult = await WaitForBillingResult(trialCallback.taskCompletionSource.Task);
                         trialSubscription = trialResult.data;
                     }
                 }
@@ -101,7 +101,7 @@ namespace Bazaar.Poolakey
                     {
                         var trialCallback = new TrialSubscriptionCallbackProxy(trialSubscription);
                         bridge.Call("checkTrialSubscriptionState", trialCallback);
-                        var trialResult = await trialCallback.taskCompletionSource.Task;
+                        var trialResult = await WaitForBillingResult(trialCallback.taskCompletionSource.Task);
                         trialSubscription = trialResult.data;
                     }
                 }
