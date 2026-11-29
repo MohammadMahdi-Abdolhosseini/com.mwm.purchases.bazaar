@@ -2,6 +2,7 @@
 
 ## [0.1.1] - 2026-11-29
 
+- Bound checkout and subscription trial checks. Require inventory reconciliation after an ambiguous checkout.
 - Add the package adoption skill and update the integration guidance.
 
 ## Unreleased
