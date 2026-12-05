@@ -23,3 +23,9 @@ The package integrates the Poolakey Unity bridge and resolves Poolakey Android 2
 The Poolakey Unity bridge is installed from the MWM fork. Poolakey Android is resolved from its upstream Maven coordinate. Review the applicable SDK distribution terms when distributing the package.
 
 The Android Gradle setup adds the Aliyun Google Maven mirror alongside Google's repository. It preserves existing project repository settings.
+
+## Adoption guide
+
+Use dynamic-price tokens only for configured offers. If checkout becomes pending after a timeout, restart and restore inventory before launching another checkout.
+
+See the [package skill](.agents/skills/mwm-purchases-bazaar/SKILL.md) for implementation, migration, and verification guidance.

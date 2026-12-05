@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.4] - 2026-12-05
+
+- Update the README and package adoption skill.
+
 ## [0.1.3]
 
 - Use the pinned Poolakey Unity bridge from the MWM fork.
