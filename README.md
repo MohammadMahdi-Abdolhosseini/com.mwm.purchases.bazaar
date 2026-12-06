@@ -26,6 +26,6 @@ The Android Gradle setup adds the Aliyun Google Maven mirror alongside Google's 
 
 ## Adoption guide
 
-Use dynamic-price tokens only for configured offers. If checkout becomes pending after a timeout, restart and restore inventory before launching another checkout.
+Use dynamic-price tokens only for configured offers. If checkout times out, restore inventory after the original checkout settles before retrying. `BazaarCheckoutRecoveryRequiredException` tells the UI when recovery is needed. If the store never delivers the callback, restart the game and restore inventory.
 
 See the [package skill](.agents/skills/mwm-purchases-bazaar/SKILL.md) for implementation, migration, and verification guidance.

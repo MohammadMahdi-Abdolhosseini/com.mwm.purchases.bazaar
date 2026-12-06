@@ -1,0 +1,11 @@
+{
+  "storeId": "bazaar",
+  "id": "bazaar",
+  "permissions": [
+    "com.farsitel.bazaar.permission.PAY_THROUGH_BAZAAR"
+  ],
+  "dex": [
+    "Lcom/farsitel/bazaar/PoolakeyBridge;",
+    "Lir/cafebazaar/poolakey/"
+  ]
+}

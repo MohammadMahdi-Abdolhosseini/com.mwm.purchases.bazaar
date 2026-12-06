@@ -29,12 +29,15 @@ namespace Mwm.Purchases.Bazaar
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
-            AddGoogleMirror(Path.Combine(path, "..", "settings.gradle"));
             string store = Environment.GetEnvironmentVariable("MWM_ANDROID_STORE");
             var defines = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Android);
-            bool bazaar = store == null ? !defines.Split(';').Contains("STORE_MYKET") : store == "bazaar";
+            var storefrontDefines = defines.Split(';').Select(define => define.Trim())
+                .Where(define => define.StartsWith("STORE_", StringComparison.Ordinal)).ToArray();
+            bool bazaar = store == null ? storefrontDefines.Length == 0 || storefrontDefines.Contains("STORE_BAZAAR")
+                : store == "bazaar";
             if (!bazaar)
                 return;
+            AddGoogleMirror(Path.Combine(path, "..", "settings.gradle"));
 
             var sdk = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages()
                 .FirstOrDefault(package => package.name == "com.mwm.poolakey.unity");

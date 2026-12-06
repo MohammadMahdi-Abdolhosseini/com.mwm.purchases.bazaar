@@ -10,6 +10,13 @@ using UnityEngine;
 
 namespace Mwm.Purchases.Bazaar
 {
+    public sealed class BazaarCheckoutRecoveryRequiredException : InvalidOperationException
+    {
+        internal BazaarCheckoutRecoveryRequiredException(bool settled) : base(settled
+            ? "Restore purchases before starting another Bazaar checkout."
+            : "Bazaar checkout is still unresolved. Return from checkout or restart the game, then restore purchases.") { }
+    }
+
     public sealed class BazaarPaymentProvider : IPaymentProvider
     {
         private readonly string publicKey;
@@ -56,16 +63,26 @@ namespace Mwm.Purchases.Bazaar
         public async Task<IReadOnlyList<StoreTransaction>> GetPurchasesAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            var completedCheckout = checkoutInterrupted && checkout?.IsCompleted == true ? checkout : null;
             var result = await Connected().GetPurchases();
             cancellationToken.ThrowIfCancellationRequested();
-            return Read(result).Select(Map).ToArray();
+            var transactions = Read(result).Select(Map).ToArray();
+            if (completedCheckout != null && ReferenceEquals(checkout, completedCheckout))
+            {
+                _ = completedCheckout.Exception;
+                checkout = null;
+                checkoutInterrupted = false;
+            }
+            return transactions;
         }
 
         public async Task<StoreTransaction> PurchaseAsync(string sku, ProductKind kind, string payload, string offerToken,
             CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (checkoutInterrupted || (checkout != null && !checkout.IsCompleted))
+            if (checkoutInterrupted)
+                throw new BazaarCheckoutRecoveryRequiredException(checkout?.IsCompleted == true);
+            if (checkout != null && !checkout.IsCompleted)
                 return new StoreTransaction(sku, null, null, StorePurchaseStatus.Pending);
 
             checkout = Connected().Purchase(sku, ToSkuType(kind), payload: payload ?? "", dynamicPriceToken: offerToken);

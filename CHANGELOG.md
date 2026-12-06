@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.5] - 2026-12-06
+
+- Allow checkout recovery after the original checkout settles and inventory is restored. Supply Bazaar Android artifact verification markers.
+
 ## [0.1.4] - 2026-12-05
 
 - Update the README and package adoption skill.

@@ -6,7 +6,7 @@ Install Purchases 0.1.0. Construct `BazaarPaymentProvider` with the game's Bazaa
 
 ## Functional gaps and adoption work
 
-The package bundles its own Poolakey Unity bridge. Reconcile existing SDK copies and Gradle dependency declarations during adoption. Adapter cancellation is checked around SDK awaits; the Poolakey bridge bounds connect, inventory and consume waits, but purchase and the trial eligibility callback can remain pending indefinitely.
+Install the separately distributed Poolakey Unity bridge. Reconcile existing SDK copies and Gradle dependency declarations during adoption. Interrupted checkout remains blocked until its native callback settles and inventory is restored. Restart the game and restore if the callback never arrives.
 
 ## Verify changes
 
